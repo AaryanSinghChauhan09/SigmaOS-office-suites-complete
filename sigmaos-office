@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# sigmaos-office — SigmaOS office suites suite manager.
+#
+# Meta-package manager for the office suites suite: installs, checks, and
+# lists the suite's component packages via sigmaos-pm (or pacman).
+#
+# Usage:
+#   sigmaos-office list      List suite packages
+#   sigmaos-office check     Show which are installed/missing
+#   sigmaos-office install   Install missing packages (needs sudo)
+#   sigmaos-office remove    Remove suite packages (needs sudo)
+set -euo pipefail
+
+PKGS=( libreoffice onlyoffice-desktopeditors abiword gnumeric )
+
+usage() { sed -n '2,13p' "$0"; }
+
+cmd="${1:-list}"
+case "$cmd" in -h|--help|help) usage; exit 0 ;; esac
+
+pm() {
+    if command -v sigmaos-pm >/dev/null 2>&1; then sigmaos-pm "$@"; else pacman "$@"; fi
+}
+
+installed() {
+    if command -v pacman >/dev/null 2>&1; then
+        pacman -Q "$1" >/dev/null 2>&1
+    else
+        command -v "$1" >/dev/null 2>&1
+    fi
+}
+
+case "$cmd" in
+    list)
+        printf '%s\n' "${PKGS[@]}"
+        ;;
+    check)
+        for p in "${PKGS[@]}"; do
+            if installed "$p"; then echo "  = $p"; else echo "  - $p (missing)"; fi
+        done
+        ;;
+    install)
+        missing=()
+        for p in "${PKGS[@]}"; do installed "$p" || missing+=("$p"); done
+        if [[ ${#missing[@]} -eq 0 ]]; then echo "[sigmaos-office] all packages installed"; exit 0; fi
+        echo "[sigmaos-office] installing: ${missing[*]}"
+        pm install --needed "${missing[@]}"
+        ;;
+    remove)
+        echo "[sigmaos-office] removing: ${PKGS[*]}"
+        pm remove -- "${PKGS[@]}"
+        ;;
+    *) echo "[sigmaos-office] unknown command: $cmd" >&2; usage >&2; exit 2 ;;
+esac
