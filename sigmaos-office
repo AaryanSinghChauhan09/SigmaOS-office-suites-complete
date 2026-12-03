@@ -23,7 +23,9 @@ pm() {
 }
 
 installed() {
-    if command -v pacman >/dev/null 2>&1; then
+    if command -v sigmaos-pacman >/dev/null 2>&1; then
+        sigmaos-pacman installed "$1" >/dev/null 2>&1
+    elif command -v pacman >/dev/null 2>&1; then
         pacman -Q "$1" >/dev/null 2>&1
     else
         command -v "$1" >/dev/null 2>&1
