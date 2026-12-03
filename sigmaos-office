@@ -50,7 +50,7 @@ case "$cmd" in
         ;;
     remove)
         echo "[sigmaos-office] removing: ${PKGS[*]}"
-        pm remove -- "${PKGS[@]}"
+        pm remove "${PKGS[@]}"
         ;;
     *) echo "[sigmaos-office] unknown command: $cmd" >&2; usage >&2; exit 2 ;;
 esac
