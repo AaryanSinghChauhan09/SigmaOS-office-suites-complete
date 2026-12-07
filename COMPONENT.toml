@@ -18,7 +18,7 @@ docs = "github-wiki"
 
 [contract]
 provides = ["office_suite"]
-depends_on = []
+depends_on = ["sigmaos-office-web"]
 
 [maturity]
 status = "Stable"

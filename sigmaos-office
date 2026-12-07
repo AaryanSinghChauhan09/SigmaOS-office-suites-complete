@@ -7,11 +7,12 @@
 # Usage:
 #   sigmaos-office list      List suite packages
 #   sigmaos-office check     Show which are installed/missing
+#   sigmaos-office web       Launch the offline-first web office suite (SigmaOS-office-web)
 #   sigmaos-office install   Install missing packages (needs sudo)
 #   sigmaos-office remove    Remove suite packages (needs sudo)
 set -euo pipefail
 
-PKGS=( libreoffice onlyoffice-desktopeditors abiword gnumeric )
+PKGS=( libreoffice onlyoffice-desktopeditors abiword gnumeric sigmaos-office-web )
 
 usage() { sed -n '2,13p' "$0"; }
 
@@ -40,6 +41,19 @@ case "$cmd" in
         for p in "${PKGS[@]}"; do
             if installed "$p"; then echo "  = $p"; else echo "  - $p (missing)"; fi
         done
+        ;;
+    web)
+        shift || true
+        if command -v sigmaos-office-web >/dev/null 2>&1; then
+            exec sigmaos-office-web serve "$@"
+        elif [[ -x "$(dirname "$0")/../SigmaOS-office-web/target/debug/sigmaos-office-web" ]]; then
+            exec "$(dirname "$0")/../SigmaOS-office-web/target/debug/sigmaos-office-web" serve "$@"
+        elif command -v cargo >/dev/null 2>&1 && [[ -f "$(dirname "$0")/../SigmaOS-office-web/Cargo.toml" ]]; then
+            exec cargo run --manifest-path "$(dirname "$0")/../SigmaOS-office-web/Cargo.toml" -- serve "$@"
+        else
+            echo "[sigmaos-office] sigmaos-office-web not found; build SigmaOS-office-web first" >&2
+            exit 1
+        fi
         ;;
     install)
         missing=()
