@@ -1,6 +1,6 @@
 ---
 name: sigmaos-office-suites-complete-maintenance
-description: Maintain SigmaOS-office-suites-complete (sigmaos): Office suites manager.
+description: "Maintain SigmaOS-office-suites-complete (sigmaos): Office suites manager."
 ---
 
 # SigmaOS-office-suites-complete Maintenance & Parity Skill
