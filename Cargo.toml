@@ -3,7 +3,7 @@ name = "sigmaos-office-suites-complete"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-office-suites-complete"
+description = "Office suites manager."
 [[bin]]
 name = "sigmaos-office-suites-complete"
 path = "src/main.rs"
