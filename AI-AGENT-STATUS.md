@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** office_suite
-- **Depends on:** sigmaos-office-web
+- **Depends on:** SigmaOS-office-web
 
 ## What's next
 

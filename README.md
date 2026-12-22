@@ -6,7 +6,7 @@
 - **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-office`
 - **Tests:** `tests/` present
 - **Provides:** `office_suite`
-- **Depends on:** `sigmaos-office-web`
+- **Depends on:** `SigmaOS-office-web`
 
 ## Next milestone
 
@@ -64,3 +64,4 @@ rather than hand-editing._
 ## Depends on
 
 - [SigmaOS-office-web](https://github.com/AaryanSinghChauhan09/SigmaOS-office-web) — declared dependency
+
