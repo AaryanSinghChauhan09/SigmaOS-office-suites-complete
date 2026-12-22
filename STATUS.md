@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  office_suite
+- Provides:  `office_suite`
 - Depends on:  sigmaos-office-web
 - Interconnect hook: `tools-sigmaos.sh`
 
