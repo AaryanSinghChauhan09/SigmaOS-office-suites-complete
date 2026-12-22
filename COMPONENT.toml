@@ -18,8 +18,7 @@ docs = "github-wiki"
 
 [contract]
 provides = ["office_suite"]
-depends_on = ["sigmaos-office-web"]
-
+depends_on = ["SigmaOS-office-web"]
 [maturity]
 status = "Stable"
 test_evidence = "bash -n clean; subcommands verified"
