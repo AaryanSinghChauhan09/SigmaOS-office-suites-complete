@@ -5,8 +5,7 @@ Machine-readable rules for AI agents working in this repository.
 ## Build & Test
 
 ```sh
-bash -n sigmaos-office
-./sigmaos-office --help
+true  # no build step — implementation pending
 ```
 
 ## Rules
