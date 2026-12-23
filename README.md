@@ -64,4 +64,3 @@ rather than hand-editing._
 ## Depends on
 
 - [SigmaOS-office-web](https://github.com/AaryanSinghChauhan09/SigmaOS-office-web) — declared dependency
-
