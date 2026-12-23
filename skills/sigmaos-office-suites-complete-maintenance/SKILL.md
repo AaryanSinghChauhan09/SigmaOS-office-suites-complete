@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-office-suites-complete` code, tests, 
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "office_suite" |
-| **Depends on** | "sigmaos-office-web" |
+| **Depends on** | "SigmaOS-office-web" |
 
 ## 2. Current Status
 
