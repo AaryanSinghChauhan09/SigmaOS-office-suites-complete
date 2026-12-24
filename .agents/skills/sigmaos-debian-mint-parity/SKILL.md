@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-office-suites-complete (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-office-suites-complete (sigmaos, Shell).
 ---
 
 # SigmaOS-office-suites-complete — Debian & Linux Mint Parity Skill
